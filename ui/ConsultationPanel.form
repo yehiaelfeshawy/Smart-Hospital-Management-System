@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+    <Property name="horizontalGap" type="int" value="10"/>
+    <Property name="verticalGap" type="int" value="10"/>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="top">
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="First"/>
+        </Constraint>
+      </Constraints>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0"/>
+        <Property name="horizontalGap" type="int" value="8"/>
+        <Property name="verticalGap" type="int" value="6"/>
+      </Layout>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="appointmentLabel">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Called Appointment:"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JComboBox" name="appointmentBox">
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Appointment&gt;"/>
+          </AuxValues>
+        </Component>
+        <Component class="javax.swing.JButton" name="viewHistoryBtn">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Load History"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JScrollPane" name="historyScrollPane">
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="Center"/>
+        </Constraint>
+      </Constraints>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTextArea" name="historyArea">
+          <Properties>
+            <Property name="editable" type="boolean" value="false"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Container class="javax.swing.JPanel" name="bottom">
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="Last"/>
+        </Constraint>
+      </Constraints>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+        <Property name="horizontalGap" type="int" value="8"/>
+        <Property name="verticalGap" type="int" value="8"/>
+      </Layout>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="form">
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="Center"/>
+            </Constraint>
+          </Constraints>
+
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
+            <Property name="columns" type="int" value="4"/>
+            <Property name="horizontalGap" type="int" value="8"/>
+            <Property name="rows" type="int" value="5"/>
+            <Property name="verticalGap" type="int" value="6"/>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="symptomsLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Symptoms:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="symptomsField">
+              <Properties>
+                <Property name="columns" type="int" value="14"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="vitalsLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Vitals:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="vitalsField">
+              <Properties>
+                <Property name="columns" type="int" value="12"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="diagnosisLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Diagnosis:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="diagnosisField">
+              <Properties>
+                <Property name="columns" type="int" value="14"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="notesLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Notes:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="notesField">
+              <Properties>
+                <Property name="columns" type="int" value="16"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="testsLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Tests Ordered:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="testsField">
+              <Properties>
+                <Property name="columns" type="int" value="14"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="medicationLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Medication (optional):"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="medicationBox">
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Medication&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JLabel" name="dosageLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Dosage:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="dosageField">
+              <Properties>
+                <Property name="columns" type="int" value="10"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="frequencyLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Frequency:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="frequencyField">
+              <Properties>
+                <Property name="columns" type="int" value="10"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="durationLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Duration (days):"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="durationField">
+              <Properties>
+                <Property name="columns" type="int" value="5"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="instructionsLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Instructions:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="instructionsField">
+              <Properties>
+                <Property name="columns" type="int" value="14"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Component class="javax.swing.JButton" name="recordBtn">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Record &amp; Complete Visit"/>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="After"/>
+            </Constraint>
+          </Constraints>
+        </Component>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>
