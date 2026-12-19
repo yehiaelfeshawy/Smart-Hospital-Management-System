@@ -55,6 +55,9 @@ public class HospitalData implements Serializable {
         if (storage == null) {
             throw new IllegalStateException("No DataStorage configured.");
         }
+        if (filePath == null || filePath.isBlank()) {
+            throw new IllegalArgumentException("File path is required.");
+        }
         storage.save(this, filePath);
     }
 
@@ -70,7 +73,12 @@ public class HospitalData implements Serializable {
     public void notifyObservers() {
         if (observers == null) return;
         for (DataObserver o : new ArrayList<>(observers)) {
-            o.onDataChanged();
+            try {
+                o.onDataChanged();
+            } catch (RuntimeException ex) {
+                // One failing view must not stop the others or make a completed change look failed.
+                System.err.println("Observer failed to refresh: " + ex);
+            }
         }
     }
 
