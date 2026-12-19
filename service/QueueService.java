@@ -12,20 +12,37 @@ public class QueueService {
     private QueueStrategy strategy;
 
     public QueueService(HospitalData hospitalData, QueueStrategy strategy) {
+        if (hospitalData == null) throw new IllegalArgumentException("Hospital data is required.");
+        if (strategy == null) throw new IllegalArgumentException("Queue strategy is required.");
         this.hospitalData = hospitalData;
         this.strategy = strategy;
     }
 
     public void setStrategy(QueueStrategy strategy) {
+        if (strategy == null) throw new IllegalArgumentException("Queue strategy is required.");
         this.strategy = strategy;
         hospitalData.notifyObservers();
     }
 
     public QueueStrategy getStrategy() { return strategy; }
 
+    // Returns an error message, or null when the appointment can join the queue.
+    public String validateEnqueue(Appointment appointment) {
+        if (appointment == null) return "Appointment cannot be null.";
+        if (!(appointment.getState() instanceof CheckedInState)) {
+            return "Only checked-in appointments can join the queue.";
+        }
+        boolean alreadyQueued = hospitalData.getQueueEntries().stream()
+                .anyMatch(q -> q.getAppointment().getAppointmentId()
+                        .equalsIgnoreCase(appointment.getAppointmentId()));
+        if (alreadyQueued) return "Patient is already in the queue.";
+        return null;
+    }
+
     public synchronized QueueEntry enqueue(Appointment appointment, boolean urgent) {
-        if (appointment == null) {
-            throw new IllegalArgumentException("Appointment cannot be null.");
+        String error = validateEnqueue(appointment);
+        if (error != null) {
+            throw new IllegalArgumentException(error);
         }
         QueueEntry entry = new QueueEntry(hospitalData.issueNextToken(), appointment, LocalDateTime.now(), urgent);
         hospitalData.getQueueEntries().add(entry);
@@ -33,6 +50,7 @@ public class QueueService {
         return entry;
     }
 
+    // Returns null when the queue is empty.
     public synchronized QueueEntry callNext() {
         QueueEntry next = strategy.selectNext(hospitalData.getQueueEntries());
         if (next != null) {
